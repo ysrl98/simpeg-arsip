@@ -15,9 +15,22 @@ class Archive extends Model
         'judul',
         'keterangan',
         'file_path',
+        'retensi',      // <-- Baru
+        'expired_at',   // <-- Baru
     ];
 
     public function user() {
         return $this->belongsTo(User::class);
     }   
-}
+
+    protected $casts = [
+    'expired_at' => 'date', // Agar jadi objek Carbon
+    ];
+
+// Helper untuk cek status
+    public function isExpired()
+    {
+        // Jika tanggal expired kurang dari hari ini, berarti kadaluarsa
+        return $this->expired_at < now();
+    }
+    }

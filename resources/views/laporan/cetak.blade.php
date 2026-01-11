@@ -106,9 +106,9 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse($pegawai as $index => $p)
-                <tr>
-                    <td class="text-center">{{ $index + 1 }}</td>
+                @forelse($pegawai as $p) <tr>
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    
                     <td>
                         <b>{{ $p->nip }}</b><br>
                         <span style="font-size: 9pt;">NIK: {{ $p->nik ?? '-' }}</span>
@@ -134,8 +134,8 @@
                     Banjarmasin, {{ date('d F Y') }} <br>
                     Kepala Sub Bagian Pembinaan
                 </div>
-                <div class="ttd-nama">( ............................................ )</div>
-                <div>NIP. ............................................</div>
+                <div class="ttd-nama">CRISCANARCO IWAN T, A.Md</div>
+                <div>NIP. 198212152009121000</div>
             </div>
         </div>
     </div>

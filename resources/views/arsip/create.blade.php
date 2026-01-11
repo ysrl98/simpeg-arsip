@@ -43,6 +43,18 @@
                     <textarea name="keterangan" rows="3" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary focus:border-kejaksaan-primary"></textarea>
                 </div>
 
+                <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Masa Retensi (Umur Arsip) <span class="text-red-500">*</span></label>
+                <select name="retensi" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary" required>
+                    <option value="5">5 Tahun (Standar)</option>
+                    <option value="2">2 Tahun (Dokumen Sementara)</option>
+                    <option value="10">10 Tahun (Dokumen Penting)</option>
+                    <option value="25">25 Tahun (Jangka Panjang)</option>
+                    <option value="100">Permanen / Seumur Hidup</option>
+                </select>
+                <p class="text-xs text-gray-500 mt-1">Setelah masa ini lewat, Admin akan mendapat notifikasi untuk penyusutan/pemusnahan.</p>
+            </div>
+
                 <div class="pt-4">
                     <button type="submit" class="w-full bg-kejaksaan-primary hover:bg-kejaksaan-dark text-white font-bold py-3 px-4 rounded-lg transition shadow">
                         Simpan Arsip

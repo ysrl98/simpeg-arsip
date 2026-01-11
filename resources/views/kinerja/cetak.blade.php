@@ -143,8 +143,8 @@
                     Mengetahui,<br>
                     Atasan Langsung
                 </div>
-                <div class="ttd-nama">( ............................................ )</div>
-                <div>NIP. ............................................</div>
+                <div class="ttd-nama">CRISCANARCO IWAN T, A.Md</div>
+                <div>NIP. 198212152009121000</div>
             </div>
 
             <div class="ttd-box">

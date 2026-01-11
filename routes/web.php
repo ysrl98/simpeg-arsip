@@ -39,6 +39,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/arsip/upload-baru', [ArsipController::class, 'createGeneral'])->name('arsip.general.create');
     // Tambahkan baris ini:
     Route::get('/arsip/kategori/{id}/cetak', [ArsipController::class, 'cetak'])->name('arsip.cetak');
+    // Route Cetak Semua Arsip Saya
+    Route::get('/arsip/saya/cetak', [ArsipController::class, 'cetakAll'])->name('arsip.cetak_all');
 
     // 1. ROUTE PRIBADI (Semua User)
     Route::get('/kinerja/saya', [KinerjaController::class, 'pribadi'])->name('kinerja.pribadi');
@@ -52,7 +54,6 @@ Route::middleware(['auth'])->group(function () {
     // ==================================================
     // 2. AREA KHUSUS ADMIN (Pegawai DILARANG Masuk)
     // ==================================================
-    // Pastikan middleware 'role' sudah didaftarkan di Kernel/bootstrap app
     Route::middleware(['role:admin'])->group(function () {
 
         Route::get('/admin/arsip/rekap', [ArsipController::class, 'adminRekap'])->name('arsip.admin.rekap');
@@ -71,7 +72,22 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/kinerja/rekap', [KinerjaController::class, 'rekapPegawai'])->name('kinerja.rekap');
         Route::get('/kinerja/pegawai/{id}', [KinerjaController::class, 'showPegawai'])->name('kinerja.show');
         Route::patch('/kinerja/verify/{id}', [KinerjaController::class, 'verify'])->name('kinerja.verify');
+
+        // ... route admin lainnya ...
+        
+        // ROUTE BARU: Admin Cetak Rekap Pegawai
+        Route::get('/admin/arsip/pegawai/{id}/cetak-rekap', [ArsipController::class, 'adminCetakUser'])->name('arsip.admin.cetak_user');
+        Route::get('/admin/arsip/cetak-kategori/{kategori}', [ArsipController::class, 'adminCetakKategori'])->name('arsip.admin.cetak_kategori');
+
+        Route::get('/admin/arsip/lihat-map/{kategori}', [ArsipController::class, 'adminLihatMap'])->name('arsip.admin.lihat_map');
+
+        //Retensi
+        Route::get('/admin/penyusutan', [ArsipController::class, 'retensiChecker'])->name('arsip.retensi');
+        Route::patch('/admin/penyusutan/{id}', [ArsipController::class, 'perpanjang'])->name('arsip.perpanjang');
+        
+
     });
+
 
 });
 

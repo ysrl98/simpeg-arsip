@@ -45,7 +45,9 @@
                         <select name="jabatan_id" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary focus:border-kejaksaan-primary" required>
                             <option value="">-- Pilih Jabatan --</option>
                             @foreach($jabatans as $jab)
-                                <option value="{{ $jab->id }}">{{ $jab->nama_jabatan }}</option>
+                                <option value="{{ $jab->id }}" {{ old('jabatan_id') == $jab->id ? 'selected' : '' }}>
+                                    {{ $jab->nama_jabatan }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -55,7 +57,9 @@
                         <select name="golongan_id" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary focus:border-kejaksaan-primary" required>
                             <option value="">-- Pilih Golongan --</option>
                             @foreach($golongans as $gol)
-                                <option value="{{ $gol->id }}">{{ $gol->kode }} - {{ $gol->nama_pangkat }}</option>
+                                <option value="{{ $gol->id }}" {{ old('golongan_id') == $gol->id ? 'selected' : '' }}>
+                                    {{ $gol->kode }} - {{ $gol->nama_pangkat }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -63,18 +67,18 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Status Pegawai</label>
                         <select name="status_pegawai" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary" required>
-                            <option value="aktif" {{ $user->status_pegawai == 'aktif' ? 'selected' : '' }}>Aktif</option>
-                            <option value="pensiun" {{ $user->status_pegawai == 'pensiun' ? 'selected' : '' }}>Pensiun</option>
-                            <option value="pindah" {{ $user->status_pegawai == 'pindah' ? 'selected' : '' }}>Pindah Tugas</option>
-                            <option value="berhenti" {{ $user->status_pegawai == 'berhenti' ? 'selected' : '' }}>Berhenti</option>
+                            <option value="aktif" {{ old('status_pegawai') == 'aktif' ? 'selected' : '' }}>Aktif</option>
+                            <option value="pensiun" {{ old('status_pegawai') == 'pensiun' ? 'selected' : '' }}>Pensiun</option>
+                            <option value="pindah" {{ old('status_pegawai') == 'pindah' ? 'selected' : '' }}>Pindah Tugas</option>
+                            <option value="berhenti" {{ old('status_pegawai') == 'berhenti' ? 'selected' : '' }}>Berhenti</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Role Aplikasi <span class="text-red-500">*</span></label>
                         <select name="role" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary focus:border-kejaksaan-primary" required>
-                            <option value="pegawai">Pegawai Biasa</option>
-                            <option value="admin">Administrator</option>
+                            <option value="pegawai" {{ old('role') == 'pegawai' ? 'selected' : '' }}>Pegawai</option>
+                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrator</option>
                         </select>
                         <p class="text-xs text-gray-400 mt-1">Admin bisa mengelola data pegawai lain.</p>
                     </div>

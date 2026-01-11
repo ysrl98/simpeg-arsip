@@ -9,6 +9,13 @@
         <a href="{{ route('arsip.admin.user', $user->id) }}" class="text-gray-500 hover:text-gray-700 font-bold">&larr; Kembali ke Map</a>
     </div>
 
+    @if(session('error'))
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded shadow-sm relative" role="alert">
+            <strong class="font-bold">Gagal Download!</strong>
+            <span class="block sm:inline">{{ session('error') }}</span>
+        </div>
+    @endif
+
     <div class="bg-white rounded-xl shadow-lg border-t-4 border-kejaksaan-gold overflow-hidden">
         <table class="w-full text-left border-collapse">
             <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider">

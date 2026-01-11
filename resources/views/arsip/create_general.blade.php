@@ -54,6 +54,7 @@
                                 <p class="text-xs text-gray-500 mt-1">PDF, JPG, PNG (Maks. 5MB)</p>
                             </div>
 
+
                             <div x-show="fileName" class="py-2" style="display: none;">
                                 <svg class="mx-auto h-10 w-10 text-kejaksaan-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 <p class="text-sm text-gray-500">File terpilih:</p>
@@ -69,6 +70,18 @@
                     <label class="block text-sm font-bold text-gray-700 mb-1">Keterangan (Opsional)</label>
                     <textarea name="keterangan" rows="2" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary focus:border-kejaksaan-primary"></textarea>
                 </div>
+
+                <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Masa Retensi (Umur Arsip) <span class="text-red-500">*</span></label>
+                                <select name="retensi" class="w-full rounded-lg border-gray-300 focus:ring-kejaksaan-primary" required>
+                                    <option value="5">5 Tahun (Standar)</option>
+                                    <option value="2">2 Tahun (Dokumen Sementara)</option>
+                                    <option value="10">10 Tahun (Dokumen Penting)</option>
+                                    <option value="25">25 Tahun (Jangka Panjang)</option>
+                                    <option value="100">Permanen / Seumur Hidup</option>
+                                </select>
+                                <p class="text-xs text-gray-500 mt-1">Setelah masa ini lewat, Admin akan mendapat notifikasi untuk penyusutan/pemusnahan.</p>
+                            </div>
 
                 <div class="pt-4 border-t flex justify-between items-center">
                     <a href="{{ route('arsip.mine') }}" class="text-sm text-gray-500 hover:text-gray-700">Batal</a>

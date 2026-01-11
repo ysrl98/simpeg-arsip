@@ -65,19 +65,16 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-        // Ambil SEMUA riwayat pangkat (diurutkan dari yg terbaru)
     public function kepangkatans()
     {
         return $this->hasMany(Kepangkatan::class)->orderBy('tmt_pangkat', 'desc');
     }
 
-    // Ambil HANYA pangkat yang sedang AKTIF sekarang
     public function pangkatAktif()
     {
         return $this->hasOne(Kepangkatan::class)->where('status', 'aktif');
     }
 
-    // Relasi ke Laporan Kinerja Harian
     public function kinerjaHarian()
     {
         return $this->hasMany(KinerjaHarian::class);

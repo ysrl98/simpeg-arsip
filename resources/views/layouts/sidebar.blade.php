@@ -33,6 +33,12 @@
                 <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('pegawai.*') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 <span class="font-medium">Data Pegawai</span>
             </a>
+            <a href="{{ route('laporan.index') }}" 
+               class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
+               {{ request()->routeIs('laporan.*') ? 'bg-gradient-to-r from-kejaksaan-primary to-kejaksaan-dark text-white shadow-md border-l-4 border-kejaksaan-gold' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
+                <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('laporan.*') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span class="font-medium">Cetak Pegawai</span>
+            </a>
 
             <a href="{{ route('arsip.admin.rekap') }}" 
                 class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
@@ -41,27 +47,22 @@
                     <span class="font-medium">Data Arsip Pegawai</span>
             </a>
 
-            <a href="{{ route('kepangkatan.index') }}" 
+            <!-- <a href="{{ route('kepangkatan.index') }}" 
                class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
                {{ request()->routeIs('kepangkatan.*') ? 'bg-gradient-to-r from-kejaksaan-primary to-kejaksaan-dark text-white shadow-md border-l-4 border-kejaksaan-gold' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
                 <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('kepangkatan.*') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span class="font-medium">Kepangkatan</span>
-            </a>
+            </a> -->
 
 
-            <a href="{{ route('laporan.index') }}" 
-               class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
-               {{ request()->routeIs('laporan.*') ? 'bg-gradient-to-r from-kejaksaan-primary to-kejaksaan-dark text-white shadow-md border-l-4 border-kejaksaan-gold' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
-                <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('laporan.*') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                <span class="font-medium">Filter/Cetak Laporan</span>
-            </a>
+            
 
-            <a href="{{ route('kinerja.rekap') }}" 
+            <!-- <a href="{{ route('kinerja.rekap') }}" 
                 class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
                 {{ request()->routeIs('kinerja.rekap', 'kinerja.show') ? 'bg-gradient-to-r from-kejaksaan-primary to-kejaksaan-dark text-white shadow-md border-l-4 border-kejaksaan-gold' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
                     <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('kinerja.rekap', 'kinerja.show') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                     <span class="font-medium">Data E-Kinerja</span>
-            </a>
+            </a> -->
         @endif
 
         <div class="my-6 border-t border-gray-700/50 mx-2"></div>
@@ -84,12 +85,12 @@
             <span class="font-medium">Arsip Saya</span>
         </a>
 
-        <a href="{{ route('kinerja.pribadi') }}" 
+        <!-- <a href="{{ route('kinerja.pribadi') }}" 
         class="flex items-center px-4 py-3 rounded-lg transition-all duration-200 group relative overflow-hidden mt-1
         {{ request()->routeIs('kinerja.pribadi', 'kinerja.create') ? 'bg-gradient-to-r from-kejaksaan-primary to-kejaksaan-dark text-white shadow-md border-l-4 border-kejaksaan-gold' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
             <svg class="w-5 h-5 mr-3 transition-colors {{ request()->routeIs('kinerja.pribadi', 'kinerja.create') ? 'text-kejaksaan-gold' : 'text-gray-400 group-hover:text-white' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
             <span class="font-medium">E-Kinerja Saya</span>
-        </a>
+        </a> -->
 
         <a href="{{ route('arsip.general.create') }}" 
         class="flex items-center px-4 py-3 mb-4 rounded-lg transition-all duration-200 group bg-kejaksaan-gold/10 hover:bg-kejaksaan-gold/20 text-kejaksaan-gold border border-kejaksaan-gold/30">
@@ -102,7 +103,7 @@
                     class="flex items-center justify-between w-full px-4 py-3 rounded-lg transition-all duration-200 text-gray-300 hover:bg-white/5 hover:text-white group">
                 <div class="flex items-center">
                     <svg class="w-5 h-5 mr-3 text-gray-400 group-hover:text-kejaksaan-gold transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
-                    <span class="font-medium">Lihat per Map</span>
+                    <span class="font-medium">Lihat per Kategori</span>
                 </div>
                 <svg class="w-4 h-4 transition-transform duration-200" :class="open ? 'rotate-180 text-white' : 'text-gray-500'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
