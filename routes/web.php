@@ -79,7 +79,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/admin/arsip/pegawai/{id}/cetak-rekap', [ArsipController::class, 'adminCetakUser'])->name('arsip.admin.cetak_user');
         Route::get('/admin/arsip/cetak-kategori/{kategori}', [ArsipController::class, 'adminCetakKategori'])->name('arsip.admin.cetak_kategori');
 
-        Route::get('/admin/arsip/lihat-map/{kategori}', [ArsipController::class, 'adminLihatMap'])->name('arsip.admin.lihat_map');
+        Route::get('/admin/arsip/lihat-map/{kategori}', [ArsipController::class, 'adminLihatMap'])->name('arsip.admin.lihat_map');  
 
         //Retensi
         Route::get('/admin/penyusutan', [ArsipController::class, 'retensiChecker'])->name('arsip.retensi');
