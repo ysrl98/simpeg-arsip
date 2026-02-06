@@ -8,6 +8,7 @@ use App\Http\Controllers\ArsipController;     // <--- Import ini
 use App\Http\Controllers\LaporanController;   // <--- Import ini
 use App\Http\Controllers\KepangkatanController; // <--- Import ini
 use App\Http\Controllers\KinerjaController; 
+use App\Http\Controllers\ActivityLogController;  // <--- TAMBAHKAN INI
 
 /*
 |--------------------------------------------------------------------------
@@ -84,7 +85,7 @@ Route::middleware(['auth'])->group(function () {
         //Retensi
         Route::get('/admin/penyusutan', [ArsipController::class, 'retensiChecker'])->name('arsip.retensi');
         Route::patch('/admin/penyusutan/{id}', [ArsipController::class, 'perpanjang'])->name('arsip.perpanjang');
-        
+        Route::get('/activity-logs', [App\Http\Controllers\ActivityLogController::class, 'index'])->name('activity.logs');
 
     });
 

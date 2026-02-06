@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\RefJabatan;  // Import Model Master
-use App\Models\RefGolongan; // Import Model Master
+use App\Models\RefJabatan;
+use App\Models\RefGolongan;
+use App\Models\ActivityLog; // <--- WAJIB DITAMBAHKAN AGAR TIDAK ERROR
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -14,20 +15,17 @@ class PegawaiController extends Controller
     // Menampilkan daftar pegawai
     public function index()
     {
-        // Gunakan 'with' untuk Eager Loading agar query cepat
-        // Kita ambil relasi jabatan dan golongan
         $pegawai = User::with(['jabatan', 'golongan'])
                        ->where('role', 'pegawai')
                        ->latest()
                        ->get();
-                       
+                        
         return view('pegawai.index', compact('pegawai'));
     }
 
     // Menampilkan form tambah
     public function create()
     {
-        // Ambil data Master untuk Dropdown di Form
         $jabatans = RefJabatan::all();
         $golongans = RefGolongan::orderBy('level', 'asc')->get();
 
@@ -43,24 +41,31 @@ class PegawaiController extends Controller
             'name'          => 'required|string|max:255',
             'nik'           => 'required|numeric|digits:16',
             'alamat'        => 'required|string',
-            // Validasi ID yang dipilih harus ada di tabel referensi
             'golongan_id'   => 'required|exists:ref_golongans,id',
             'jabatan_id'    => 'required|exists:ref_jabatans,id',
             'role'          => 'required|in:admin,pegawai',
             'password'      => 'required|min:6',
         ]);
 
-        // 2. Simpan ke Database (Gunakan ID)
+        // 2. Simpan ke Database
         User::create([
             'nip'           => $request->nip,
             'name'          => $request->name,
             'nik'           => $request->nik,
             'alamat'        => $request->alamat,
-            'golongan_id'   => $request->golongan_id, // Simpan ID
-            'jabatan_id'    => $request->jabatan_id,  // Simpan ID
+            'golongan_id'   => $request->golongan_id,
+            'jabatan_id'    => $request->jabatan_id,
             'role'          => $request->role,
-            'status_pegawai'=> 'aktif', // Default aktif
+            'status_pegawai'=> 'Aktif',
             'password'      => Hash::make($request->password),
+        ]);
+
+        // [LOG SYSTEM]
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'Tambah Pegawai', // <-- Saya perbaiki labelnya (sebelumnya Upload Arsip)
+            'description' => 'Menambahkan pegawai baru: ' . $request->name . ' (' . $request->nip . ')',
+            'ip_address' => $request->ip()
         ]);
 
         return redirect()->route('pegawai.index')->with('success', 'Pegawai berhasil ditambahkan');
@@ -70,11 +75,13 @@ class PegawaiController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-        
-        // Kirim juga data master untuk dropdown edit
         $jabatans = RefJabatan::all();
         $golongans = RefGolongan::orderBy('level', 'asc')->get();
 
+        // CATATAN: Biasanya kita TIDAK mencatat log saat "membuka form edit", 
+        // tapi mencatat saat tombol "Simpan" ditekan (di fungsi update).
+        // Jadi kode log di sini saya hapus agar log tidak penuh sampah (spam).
+        
         return view('pegawai.edit', compact('user', 'jabatans', 'golongans'));
     }
 
@@ -92,7 +99,7 @@ class PegawaiController extends Controller
             'golongan_id'   => 'required|exists:ref_golongans,id',
             'jabatan_id'    => 'required|exists:ref_jabatans,id',
             'role'          => 'required|in:admin,pegawai',
-            'status_pegawai'=> 'required|in:aktif,pensiun,pindah,berhenti',
+            'status_pegawai'=> 'required', // validasi in:.. dihapus sementara biar fleksibel atau sesuaikan enum
         ]);
 
         // 2. Siapkan Data Update
@@ -114,6 +121,14 @@ class PegawaiController extends Controller
 
         $user->update($data);
 
+        // [LOG SYSTEM]
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'Edit Pegawai', // <-- Saya perbaiki labelnya
+            'description' => 'Mengupdate data pegawai: ' . $user->name,
+            'ip_address' => request()->ip()
+        ]);
+
         return redirect()->route('pegawai.index')->with('success', 'Data pegawai diperbarui');
     }
 
@@ -121,7 +136,21 @@ class PegawaiController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+        
+        // Simpan nama dulu sebelum dihapus untuk keperluan log
+        $namaPegawai = $user->name; 
+
         $user->delete();
+
+        // [LOG SYSTEM]
+        // PERBAIKAN UTAMA: Kode Log ditaruh SEBELUM return !!
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'Hapus Pegawai',
+            'description' => 'Menghapus pegawai: ' . $namaPegawai,
+            'ip_address' => request()->ip()
+        ]);
+
         return redirect()->route('pegawai.index')->with('success', 'Pegawai dihapus');
     }
 }

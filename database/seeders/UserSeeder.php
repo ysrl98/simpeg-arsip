@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
         }
 
         // Loop untuk membuat 10 user
-        for ($i = 1; $i <= 10; $i++) {
+        // for ($i = 1; $i <= 10; $i++) {
             
             // Ambil ID Golongan & Jabatan secara acak dari database
             $randomGolongan = RefGolongan::inRandomOrder()->first();
@@ -41,9 +41,9 @@ class UserSeeder extends Seeder
                 'golongan_id'    => $randomGolongan->id,
                 'jabatan_id'     => $randomJabatan->id,
                 'password'       => Hash::make('password'), // Semua password: password
-                'role'           => 'pegawai',
+                'role'           => 'admin',
                 'status_pegawai' => 'aktif',
             ]);
-        }
+        // }
     }
 }
