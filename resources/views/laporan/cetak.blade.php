@@ -72,22 +72,22 @@
 
     <div class="container">
         
-        <div class="kop-wrapper">
-            <div class="logo-box">
-                <img src="{{ asset('img/logo.png') }}" class="logo-img" alt="Logo">
-            </div>
+            <div class="kop-wrapper">
+                <div class="logo-box">
+                    <img src="{{ asset('img/logo.png') }}" class="logo-img" alt="Logo">
+                </div>
 
-            <div class="text-box">
-                <div class="kop-line-1">KEJAKSAAN REPUBLIK INDONESIA</div>
-                <div class="kop-line-2">KEJAKSAAN TINGGI KALIMANTAN SELATAN</div>
-                <div class="kop-line-3">KEJAKSAAN NEGERI BANJARMASIN</div>
-                <div class="kop-address">
-                    Jl. Brig Jend. Hasan Basri No.3, Rw.02, Pangeran, Kec. Banjarmasin Utara,<br>
-                    Kota Banjarmasin, Kalimantan Selatan 70124<br>
-                    Telp. (0511)-3300402 www.kejari-banjarmasin.go.id
+                <div class="text-box">
+                    <div class="kop-line-1">KEJAKSAAN REPUBLIK INDONESIA</div>
+                    <div class="kop-line-2">KEJAKSAAN TINGGI KALIMANTAN SELATAN</div>
+                    <div class="kop-line-3">KEJAKSAAN NEGERI BANJARMASIN</div>
+                    <div class="kop-address">
+                        Jl. Brig Jend. Hasan Basri No.3, Rw.02, Pangeran, Kec. Banjarmasin Utara,<br>
+                        Kota Banjarmasin, Kalimantan Selatan 70124<br>
+                        Telp. (0511)-3300402 www.kejari-banjarmasin.go.id
+                    </div>
                 </div>
             </div>
-        </div>
 
         <div class="judul-laporan">DAFTAR NOMINATIF PEGAWAI</div>
         <div class="sub-judul">
