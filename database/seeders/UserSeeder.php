@@ -34,8 +34,8 @@ class UserSeeder extends Seeder
             $nip = $faker->numerify('19##########') . $faker->numerify('########'); 
 
             User::create([
-                'nip'            => substr($nip, 0, 18), // Pastikan 18 digit
-                'name'           => $faker->name,
+                'nip'            => '2210010454', // Pastikan 18 digit
+                'name'           => 'Yusril',
                 'nik'            => $faker->nik(), // Faker Indonesia punya generator NIK
                 'alamat'         => $faker->address,
                 'golongan_id'    => $randomGolongan->id,

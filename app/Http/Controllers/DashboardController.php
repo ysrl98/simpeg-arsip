@@ -22,8 +22,8 @@ class DashboardController extends Controller
                 'card1_value' => Archive::count(),
                 'card2_label' => 'Pegawai Terdaftar',
                 'card2_value' => User::where('role', 'pegawai')->count(),
-                'card3_label' => 'Kenaikan Pangkat (Thn Ini)',
-                'card3_value' => Kepangkatan::where('status', 'aktif')->whereYear('tmt_pangkat', date('Y'))->count(),
+                // 'card3_label' => 'Kenaikan Pangkat (Thn Ini)',
+                // 'card3_value' => Kepangkatan::where('status', 'aktif')->whereYear('tmt_pangkat', date('Y'))->count(),
                 'card4_label' => 'Arsip Mutasi',
                 'card4_value' => Archive::where('kategori', 4)->count(),
             ];

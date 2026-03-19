@@ -8,6 +8,26 @@
                 <p class="text-sm text-gray-500">Verifikasi kelengkapan dokumen seluruh pegawai pada map ini.</p>
             </div>
 
+            <!-- <div class="w-full md:w-auto">
+                <label class="block text-xs font-bold text-gray-500 mb-1">Bulan</label>
+                <select name="bulan" class="rounded-lg border-gray-300 text-sm focus:ring-kejaksaan-primary w-full md:w-40">
+                    @for ($i = 1; $i <= 12; $i++)
+                        <option value="{{ $i }}" {{ date('n') == $i ? 'selected' : '' }}>
+                            {{ \Carbon\Carbon::create()->month($i)->translatedFormat('F') }}
+                        </option>
+                    @endfor
+                </select>
+            </div>
+
+            <div class="w-full md:w-auto">
+                <label class="block text-xs font-bold text-gray-500 mb-1">Tahun</label>
+                <select name="tahun" class="rounded-lg border-gray-300 text-sm focus:ring-kejaksaan-primary w-full md:w-32">
+                    @for ($y = date('Y'); $y >= date('Y')-2; $y--)
+                        <option value="{{ $y }}">{{ $y }}</option>
+                    @endfor
+                </select>
+            </div> -->
+
             <a href="{{ route('arsip.admin.cetak_kategori', $kategori) }}" target="_blank" class="px-5 py-2.5 bg-gray-900 hover:bg-black text-white rounded-lg font-bold shadow-lg flex items-center gap-2 transition transform hover:-translate-y-1">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                 Cetak Laporan PDF

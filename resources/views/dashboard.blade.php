@@ -40,20 +40,7 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-red-500">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-xs text-gray-500 uppercase font-bold tracking-wider">{{ $stats['card3_label'] }}</p>
-                    <p class="text-xl font-bold text-gray-800 mt-1 line-clamp-1" title="{{ $stats['card3_value'] }}">
-                        {{ $stats['card3_value'] }}
-                    </p>
-                </div>
-                <div class="p-3 bg-red-50 rounded-full text-red-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                </div>
-            </div>
-        </div>
-        
+ 
         <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-purple-500">
             <div class="flex items-center justify-between">
                 <div>

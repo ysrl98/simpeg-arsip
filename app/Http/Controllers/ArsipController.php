@@ -40,6 +40,33 @@ class ArsipController extends Controller
         
         return view('arsip.index', compact('archives', 'mapName', 'kategori'));
     }
+    // FUNGSI: Cetak Daftar Arsip Per Kategori (Untuk tombol "Cetak Daftar" di sidebar)
+    public function cetak($kategori)
+    {
+        // 1. Validasi input kategori (1-6)
+        if ($kategori < 1 || $kategori > 6) abort(404);
+
+        $user = auth()->user();
+        $mapName = $this->getMapName($kategori);
+
+        // 2. Ambil arsip milik user yang login, KHUSUS kategori ini saja
+        $archives = Archive::where('user_id', $user->id)
+                           ->where('kategori', $kategori)
+                           ->latest()
+                           ->get();
+
+        // 3. Catat Log (Opsional, agar konsisten dengan fitur sebelumnya)
+        // Jika tidak ingin pakai log, hapus bagian ActivityLog ini
+        ActivityLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'Cetak Kategori',
+            'description' => "Mencetak daftar arsip: $mapName",
+            'ip_address' => request()->ip()
+        ]);
+
+        // 4. Return ke view cetak
+        return view('arsip.cetak', compact('archives', 'mapName', 'user', 'kategori'));
+    }
 
     public function myArchives()
     {

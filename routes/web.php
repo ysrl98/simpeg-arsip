@@ -10,6 +10,14 @@ use App\Http\Controllers\KepangkatanController; // <--- Import ini
 use App\Http\Controllers\KinerjaController; 
 use App\Http\Controllers\ActivityLogController;  // <--- TAMBAHKAN INI
 
+
+// Route::get('rst', function() {
+//     $user = \App\Models\User::whereRole('admin')->first();
+//     $user->nip = '196226060204595616';
+//     $user->password = bcrypt('password');
+//     $user->save();
+//     echo "done";
+// });
 /*
 |--------------------------------------------------------------------------
 | Web Routes
